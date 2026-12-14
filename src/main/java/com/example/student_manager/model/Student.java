@@ -1,4 +1,4 @@
-package com.example.studentmanager.model;
+package com.example.student_manager.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -59,12 +59,3 @@ public class Student {
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
 }
-```[cite: 1]
-
-3. Terminal එකේ මේ commands දෙක run කරලා commit කරන්න:
-```bash
-git add .
-git commit -m "Add Student entity with validation rules"
-```[cite: 1]
-
-හරි ගියාට පස්සේ කියන්න, අපි `StudentRepository.java` සහ `StudentService.java` හදමු[cite: 1].

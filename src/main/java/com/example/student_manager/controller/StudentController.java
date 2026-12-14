@@ -36,7 +36,6 @@ public class StudentController {
         return "redirect:/students";
     }
 
-    // READ: show the form and the table of all students
     @GetMapping("/students")
     public String list(Model model) {
         model.addAttribute("student", new Student());
@@ -44,7 +43,6 @@ public class StudentController {
         return "students";
     }
 
-    // CREATE: save a new student
     @PostMapping("/students")
     public String create(@Valid @ModelAttribute("student") Student student,
                          BindingResult result, Model model,
@@ -61,7 +59,6 @@ public class StudentController {
         return "redirect:/students";
     }
 
-    // UPDATE (step 1): show the edit form filled with existing data
     @GetMapping("/students/{id}/edit")
     public String editForm(@PathVariable Long id, Model model, RedirectAttributes redirect) {
         return service.findById(id)
@@ -75,7 +72,6 @@ public class StudentController {
                 });
     }
 
-    // UPDATE (step 2): save the changes
     @PostMapping("/students/{id}/update")
     public String update(@PathVariable Long id,
                          @Valid @ModelAttribute("student") Student student,
@@ -92,7 +88,6 @@ public class StudentController {
         return "redirect:/students";
     }
 
-    // DELETE
     @PostMapping("/students/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes redirect) {
         service.deleteById(id);
@@ -100,5 +95,3 @@ public class StudentController {
         return "redirect:/students";
     }
 }
-```[cite: 1]
-
